@@ -1,0 +1,19 @@
+# docker-compose.yml
+services:
+  ytd:
+    build:
+      context: .
+    image: yt-dlp-docker:latest   # tag the built image
+    container_name: yt-dlp
+    volumes:
+      - ./:/data
+    working_dir: /data
+    user: "${UID}:${GID}"
+    environment:
+      - TZ=Europe/London
+      - HTTP_PROXY=${HTTP_PROXY}
+      - HTTPS_PROXY=${HTTPS_PROXY}
+      - NO_PROXY=${NO_PROXY}
+    restart: "no"
+    tty: true
+    stdin_open: true
